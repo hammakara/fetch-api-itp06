@@ -1,33 +1,8 @@
-import { useEffect, useState } from "react";
-
+import { useUser } from "./hooks/useUser";
 function App() {
-  const API_URL = "https://fake-json-api.mock.beeceptor.com/users";
-  const [users, setUsers] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [searchTerm, setSearchTerm] = useState('')
-
-  const fetchUsers = async () => {
-    try {
-      setLoading(true)
-      const response = await fetch(API_URL)
-      const data = await response.json()
-      setUsers(data)
-    } catch (error) {
-      console.log(error)
-      setError(error.messsage)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const filterUsers = users.filter((user) =>
-    user.name.toLowerCase().includes(searchTerm.toLowerCase())
-  )
-  useEffect(() => {
-    fetchUsers()
-  }, [])
-  console.log(searchTerm)
+  const {filterUsers,error,loading,setSearchTerm} = useUser()
+  if(error) return <h1>{error}</h1>
+  if(loading) return <h1>{loading}</h1>
   return (
     <div className="max-w-6xl mx-auto">
       {/* search box */}
